@@ -129,10 +129,33 @@ class HellsingGallery {
     /**
      * ENVIO DE MENSAGEM WHATSAPP
      */
-    sendWhatsAppMessage(imageUrl, imageNumber) {
-        const message = `🧛 Olá! Quero esta placa do Hellsing (#${imageNumber}): ${imageUrl}`;
-        const whatsappUrl = `https://wa.me/5511958588616?text=${encodeURIComponent(message)}`;
-        window.open(whatsappUrl, '_blank');
+    async sendWhatsAppMessage(imageUrl, imageNumber) {
+        // WhatsApp Click-to-Chat não anexa fotos. Tente compartilhar o arquivo
+        // original com a legenda; navegadores compatíveis mostram o seletor de apps.
+        const message = `Olá! Quero esta placa do Hellsing (#${imageNumber})`;
+        const imageHref = new URL(imageUrl, document.baseURI).href;
+
+        try {
+            const response = await fetch(imageHref, { cache: 'force-cache' });
+            if (!response.ok) throw new Error(`Falha ao carregar imagem: ${response.status}`);
+            const blob = await response.blob();
+            const extension = (imageHref.split('?')[0].match(/\.(jpe?g|png|webp|gif|avif)$/i) || [])[1] || 'jpg';
+            const mimeType = blob.type || (extension.toLowerCase() === 'jpg' ? 'image/jpeg' : `image/${extension.toLowerCase()}`);
+            const file = new File([blob], `OtakuCity-placa-${imageNumber}.${extension}`, { type: mimeType });
+
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], text: message });
+                return;
+            }
+        } catch (error) {
+            if (error && error.name === 'AbortError') return; // Usuário cancelou o compartilhamento.
+            console.warn('Compartilhamento da foto não disponível neste navegador:', error);
+        }
+
+        // Fallback: abre a conversa com a legenda e a foto em outra aba para anexar.
+        // Um link wa.me não consegue anexar arquivos automaticamente.
+        window.open(`https://wa.me/5511958588616?text=${encodeURIComponent(message)}`, '_blank');
+        window.open(imageHref, '_blank');
     }
 }
 
