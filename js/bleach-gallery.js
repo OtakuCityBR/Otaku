@@ -8,21 +8,21 @@ class BleachGallery {
     constructor() {
         // Lista de imagens do Bleach
         this.images = [
-            "https://i.ibb.co/qLbZPq0Z/01.jpg",
-            "https://i.ibb.co/zTvfyKPP/02.jpg",
-            "https://i.ibb.co/LzdtWckg/03.jpg",
-            "https://i.ibb.co/zhGmCDwr/04.jpg",
-            "https://i.ibb.co/k6qQ6GpK/05.jpg",
-            "https://i.ibb.co/DgvBTmmH/06.jpg",
-            "https://i.ibb.co/twtPhC0B/07.jpg",
-            "https://i.ibb.co/d0KY7r4S/08.jpg",
-            "https://i.ibb.co/6cwzmRxy/09.jpg",
-            "https://i.ibb.co/BVmTr1qC/10.jpg",
-            "https://i.ibb.co/cXSg8TCQ/11.jpg",
-            "https://i.ibb.co/CsKhJscV/12.jpg",
-            "https://i.ibb.co/nMjS1DNY/13.jpg",
-            "https://i.ibb.co/7Npfd5Yr/14.jpg",
-            "https://i.ibb.co/HfjMrC6n/15.jpg"
+            "/img/5b3dab4b18_01.jpg",
+            "/img/68a152af0e_02.jpg",
+            "/img/63d07b6509_03.jpg",
+            "/img/2e0437831a_04.jpg",
+            "/img/ec766d3e1c_05.jpg",
+            "/img/e69bdaf5ce_06.jpg",
+            "/img/885d89ad41_07.jpg",
+            "/img/83be52bf18_08.jpg",
+            "/img/2f11f3625d_09.jpg",
+            "/img/aeb5545cad_10.jpg",
+            "/img/c2d9f48db1_11.jpg",
+            "/img/f49b069a47_12.jpg",
+            "/img/5c23955db2_13.jpg",
+            "/img/c0b3ca5521_14.jpg",
+            "/img/d1bdf128d3_15.jpg"
         ];
 
         // Configurações da gallery
@@ -86,6 +86,8 @@ class BleachGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

@@ -8,17 +8,17 @@ class JojosBizarreGallery {
     constructor() {
         // Lista de imagens do JoJo's Bizarre Adventure
         this.images = [
-            "https://i.ibb.co/LzJCgDHh/j-1.jpg",
-            "https://i.ibb.co/Z6jLr8mp/j-2.jpg",
-            "https://i.ibb.co/B29QJpxZ/j-3.jpg",
-            "https://i.ibb.co/0jq5mQ6F/j-4.jpg",
-            "https://i.ibb.co/67sdBKVL/j-5.jpg",
-            "https://i.ibb.co/xqHrtMNd/j-6.jpg",
-            "https://i.ibb.co/rR2LjwM5/j-7.jpg",
-            "https://i.ibb.co/GQkyTCNF/j-8.jpg",
-            "https://i.ibb.co/MxbwsnR6/j-9.jpg",
-            "https://i.ibb.co/4RgtLB4Z/j-10.jpg",
-            "https://i.ibb.co/b5HgBr6d/j-11.jpg"
+            "/img/87674e6818_j-1.jpg",
+            "/img/f36825242d_j-2.jpg",
+            "/img/4daf617156_j-3.jpg",
+            "/img/f1aa7e6d51_j-4.jpg",
+            "/img/5661ed61dc_j-5.jpg",
+            "/img/9ddaeb6134_j-6.jpg",
+            "/img/128af90c88_j-7.jpg",
+            "/img/9cf09cd5c6_j-8.jpg",
+            "/img/197956f14f_j-9.jpg",
+            "/img/6456f34706_j-10.jpg",
+            "/img/24f442bced_j-11.jpg"
         ];
 
         // Configurações da gallery
@@ -82,6 +82,8 @@ class JojosBizarreGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

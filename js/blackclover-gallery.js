@@ -8,13 +8,13 @@ class BlackCloverGallery {
     constructor() {
         // Lista de imagens do Black Clover
         this.images = [
-            "https://i.ibb.co/DHs6mHh1/Black-Clover-7.jpg",
-            "https://i.ibb.co/ccs3w1kd/Black-Clover-8.jpg",
-            "https://i.ibb.co/dscyrjSj/B-1.jpg",
-            "https://i.ibb.co/MDQjj6N9/B-2.jpg",
-            "https://i.ibb.co/DDjWpHP1/B-3.jpg",
-            "https://i.ibb.co/C5B2Kr25/B-4.jpg",
-            "https://i.ibb.co/JRPsRxRg/B-5.jpg"
+            "/img/a99c197f42_Black-Clover-7.jpg",
+            "/img/5844287420_Black-Clover-8.jpg",
+            "/img/0f0ff18e8c_B-1.jpg",
+            "/img/81d852cdc3_B-2.jpg",
+            "/img/4d00af866d_B-3.jpg",
+            "/img/f4b1498409_B-4.jpg",
+            "/img/b621c6b6eb_B-5.jpg"
         ];
 
         // Configurações da gallery
@@ -78,6 +78,8 @@ class BlackCloverGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

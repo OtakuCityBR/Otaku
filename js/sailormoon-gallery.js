@@ -8,15 +8,15 @@ class SailorMoonGallery {
     constructor() {
         // Lista de imagens do Sailor Moon
         this.images = [
-            "https://i.ibb.co/j1RVn6m/s-0.jpg",
-            "https://i.ibb.co/BKGKHcGk/s-2.jpg",
-            "https://i.ibb.co/DDfdDzZn/s-3.jpg",
-            "https://i.ibb.co/N2tc1SpG/s-4.jpg",
-            "https://i.ibb.co/TxkCvMLG/s-5.jpg",
-            "https://i.ibb.co/n8PbYfmz/s-6.jpg",
-            "https://i.ibb.co/ks5xFPQz/s-7.jpg",
-            "https://i.ibb.co/vCLdGbWm/s-8.jpg",
-            "https://i.ibb.co/bjsyPMpn/s-9.jpg"
+            "/img/3e74586398_s-0.jpg",
+            "/img/e02c482b13_s-2.jpg",
+            "/img/461d9c5433_s-3.jpg",
+            "/img/be9eeb49f6_s-4.jpg",
+            "/img/052b917962_s-5.jpg",
+            "/img/ac223ea244_s-6.jpg",
+            "/img/ef98b2febc_s-7.jpg",
+            "/img/00429da6d9_s-8.jpg",
+            "/img/677a3420fe_s-9.jpg"
         ];
 
         // Configurações da gallery
@@ -80,6 +80,8 @@ class SailorMoonGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

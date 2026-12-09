@@ -8,11 +8,11 @@ class HellsingGallery {
     constructor() {
         // Lista de imagens do Hellsing
         this.images = [
-            "https://i.ibb.co/3m0ZwFWq/hs-1.jpg",
-            "https://i.ibb.co/QzBgd0B/hs-2.jpg",
-            "https://i.ibb.co/W4GwJTd6/hs-3.jpg",
-            "https://i.ibb.co/3mf6SCH7/hs-4.jpg",
-            "https://i.ibb.co/trWZSTC/hs-5.jpg"
+            "/img/92cd1e4615_hs-1.jpg",
+            "/img/ffaf78af88_hs-2.jpg",
+            "/img/624dbbf19f_hs-3.jpg",
+            "/img/9332fe98a6_hs-4.jpg",
+            "/img/6154ce894f_hs-5.jpg"
         ];
 
         // Configurações da gallery
@@ -76,6 +76,8 @@ class HellsingGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

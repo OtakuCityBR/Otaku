@@ -8,13 +8,13 @@ class HanakoGallery {
     constructor() {
         // Lista de imagens do Hanako-kun
         this.images = [
-			"https://i.ibb.co/GfDFKGF5/Hanako-1.jpg",
-			"https://i.ibb.co/zT2gyW4L/Hanako-2.jpg",
-			"https://i.ibb.co/JW2NX3jK/Hanako-3.jpg",
-			"https://i.ibb.co/B2h32t7G/Hanako-4.jpg",
-			"https://i.ibb.co/6c3DrMpS/Hanako-5.jpg",
-			"https://i.ibb.co/hFH9Cgkn/Hanako-6.jpg",
-			"https://i.ibb.co/dsvQMMvH/Hanako-7.jpg"
+			"/img/4d04008efc_Hanako-1.jpg",
+			"/img/5738472e55_Hanako-2.jpg",
+			"/img/2d432ef7c8_Hanako-3.jpg",
+			"/img/d6a2fdeb11_Hanako-4.jpg",
+			"/img/6c8e96806a_Hanako-5.jpg",
+			"/img/034a9fbd8e_Hanako-6.jpg",
+			"/img/Hanako-7.jpg"
             ];
 
         // Configurações da gallery
@@ -78,6 +78,8 @@ class HanakoGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

@@ -8,14 +8,14 @@ class KakeguruiGallery {
     constructor() {
         // Lista de imagens do Kakegurui
         this.images = [
-            "https://i.ibb.co/xKb6yhHs/K-1.jpg",
-            "https://i.ibb.co/B2wKW8bZ/K-2.jpg",
-            "https://i.ibb.co/FLgFmkhV/K-3.jpg",
-            "https://i.ibb.co/3H7WX2S/K-4.jpg",
-            "https://i.ibb.co/jPTVHf5z/K-5.jpg",
-            "https://i.ibb.co/KcMtz0Rb/K-6.jpg",
-            "https://i.ibb.co/F4JppfFv/K-7.jpg",
-            "https://i.ibb.co/YBzJydhk/K-8.jpg"
+            "/img/02245dc3a3_K-1.jpg",
+            "/img/d9c9ca9302_K-2.jpg",
+            "/img/9b8a9b63b1_K-3.jpg",
+            "/img/b28ff3d6a0_K-4.jpg",
+            "/img/f31c3dd37c_K-5.jpg",
+            "/img/01a7c19243_K-6.jpg",
+            "/img/9fc2a1c2c6_K-7.jpg",
+            "/img/ccc57afd11_K-8.jpg"
         ];
 
         // Configurações da gallery
@@ -79,6 +79,8 @@ class KakeguruiGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

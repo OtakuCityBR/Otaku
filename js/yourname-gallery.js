@@ -8,11 +8,11 @@ class YourNameGallery {
     constructor() {
         // Lista de imagens do Your Name
         this.images = [
-            "https://i.ibb.co/8gmQQyRJ/yn-3.jpg",
-            "https://i.ibb.co/bRy6BFB0/yn-4.jpg",
-            "https://i.ibb.co/27zzJLTp/yn-5.jpg",
-            "https://i.ibb.co/nM5r9h3D/yn-1.jpg",
-            "https://i.ibb.co/tPhgB02h/yn-2.jpg"
+            "/img/4eb73e5f7b_yn-3.jpg",
+            "/img/9ae4281415_yn-4.jpg",
+            "/img/3cb466a109_yn-5.jpg",
+            "/img/c4fce28e72_yn-1.jpg",
+            "/img/60f198c55a_yn-2.jpg"
         ];
 
         // Configurações da gallery
@@ -76,6 +76,8 @@ class YourNameGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

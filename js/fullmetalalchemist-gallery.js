@@ -8,14 +8,14 @@ class FullmetalAlchemistGallery {
     constructor() {
         // Lista de imagens do Fullmetal Alchemist
         this.images = [
-            "https://i.ibb.co/tMDNnCcq/f-1.jpg",
-            "https://i.ibb.co/TxwdqRzF/f-2.jpg",
-            "https://i.ibb.co/2050dnKm/f-3.jpg",
-            "https://i.ibb.co/MDdmGLzy/f-4.jpg",
-            "https://i.ibb.co/LDPT4GcT/f-5.jpg",
-            "https://i.ibb.co/VWjmYMRz/f-6.jpg",
-            "https://i.ibb.co/SD10NNXP/f-7.jpg",
-            "https://i.ibb.co/Nn611Jnj/f-8.jpg"
+            "/img/1a049ece69_f-1.jpg",
+            "/img/74db083593_f-2.jpg",
+            "/img/bdb0af605c_f-3.jpg",
+            "/img/e49cad479b_f-4.jpg",
+            "/img/eb6910a47e_f-5.jpg",
+            "/img/984298a170_f-6.jpg",
+            "/img/37d3b41267_f-7.jpg",
+            "/img/ebfcd37c1c_f-8.jpg"
         ];
 
         // Configurações da gallery
@@ -79,6 +79,8 @@ class FullmetalAlchemistGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

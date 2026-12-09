@@ -8,42 +8,42 @@ class WantedGallery {
     constructor() {
         // Lista de imagens do WANTED One Piece
         this.images = [
-            "https://i.ibb.co/HTs2d3qH/1.jpg",
-            "https://i.ibb.co/xtjdWXSn/2.jpg",
-            "https://i.ibb.co/7x2QSqww/3.jpg",
-            "https://i.ibb.co/HTGTW4QP/4.jpg",
-            "https://i.ibb.co/yc1nZJ9k/5.jpg",
-            "https://i.ibb.co/605xfrRt/6.jpg",
-            "https://i.ibb.co/jvS1cRwP/7.jpg",
-            "https://i.ibb.co/QvJSFx0k/8.jpg",
-            "https://i.ibb.co/Gfz5LbrY/9.jpg",
-            "https://i.ibb.co/yn8XMHcP/10.jpg",
-            "https://i.ibb.co/TBVXj6FW/11.jpg",
-            "https://i.ibb.co/fz5HsKZZ/12.jpg",
-            "https://i.ibb.co/jZxj1pTc/13.jpg",
-            "https://i.ibb.co/JF8ky7G4/14.jpg",
-            "https://i.ibb.co/N2Hz5rdb/15.jpg",
-            "https://i.ibb.co/zVVC5W7Z/16.jpg",
-            "https://i.ibb.co/LDqZQcdM/17.jpg",
-            "https://i.ibb.co/QjT7CJqm/18.jpg",
-            "https://i.ibb.co/Zp49Cvpy/19.jpg",
-            "https://i.ibb.co/R43tgH56/20.jpg",
-            "https://i.ibb.co/R4dpjswh/a-1.jpg",
-            "https://i.ibb.co/W4VDV2sh/a-2.jpg",
-            "https://i.ibb.co/pvM7bY5L/a-3.jpg",
-            "https://i.ibb.co/C39ZNpgQ/a-4.jpg",
-            "https://i.ibb.co/PGMXc4Bg/a-5.jpg",
-            "https://i.ibb.co/xqTdmkzV/a-6.jpg",
-            "https://i.ibb.co/qL71mxXb/a-7.jpg",
-            "https://i.ibb.co/v8VJz0Z/a-8.jpg",
-            "https://i.ibb.co/jZwDbbks/a-9.jpg",
-            "https://i.ibb.co/bM9ddtcb/a-10.jpg",
-            "https://i.ibb.co/hJGPDZFh/a-11.jpg",
-            "https://i.ibb.co/4nwSgPrj/a-12.jpg",
-            "https://i.ibb.co/8n8fgnk9/a-13.jpg",
-            "https://i.ibb.co/C5644DSB/a-14.jpg",
-            "https://i.ibb.co/qYj54D8k/a-15.jpg",
-            "https://i.ibb.co/GQNrHjFb/a-16.jpg"
+            "/img/dce653df4d_1.jpg",
+            "/img/47c0bb32cf_2.jpg",
+            "/img/9da8cc819e_3.jpg",
+            "/img/ff7013775a_4.jpg",
+            "/img/72def2c53c_5.jpg",
+            "/img/f12648f899_6.jpg",
+            "/img/77261e9cd9_7.jpg",
+            "/img/e67b4c5059_8.jpg",
+            "/img/7f281212e7_9.jpg",
+            "/img/bec6708c4a_10.jpg",
+            "/img/96d9cc3bf1_11.jpg",
+            "/img/6788285134_12.jpg",
+            "/img/5eeb16da06_13.jpg",
+            "/img/adda7811f8_14.jpg",
+            "/img/b0a5b487b1_15.jpg",
+            "/img/1c8d01f6b3_16.jpg",
+            "/img/a8636cac58_17.jpg",
+            "/img/4fb4a42048_18.jpg",
+            "/img/7598119ba3_19.jpg",
+            "/img/43d6a99688_20.jpg",
+            "/img/f8389ae329_a-1.jpg",
+            "/img/8022d09912_a-2.jpg",
+            "/img/5557e7ce49_a-3.jpg",
+            "/img/ada259cc9f_a-4.jpg",
+            "/img/9e7c8fd023_a-5.jpg",
+            "/img/496992fbbf_a-6.jpg",
+            "/img/7d86a02aa4_a-7.jpg",
+            "/img/01363cbeab_a-8.jpg",
+            "/img/52796fd17a_a-9.jpg",
+            "/img/bf7e4daf53_a-10.jpg",
+            "/img/b8ab33fd53_a-11.jpg",
+            "/img/83f3eda6e6_a-12.jpg",
+            "/img/b5ade1a8bf_a-13.jpg",
+            "/img/2821644dbb_a-14.jpg",
+            "/img/67d44a6023_a-15.jpg",
+            "/img/d0e414b9aa_a-16.jpg"
         ];
 
         // Configurações da gallery
@@ -107,6 +107,8 @@ class WantedGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

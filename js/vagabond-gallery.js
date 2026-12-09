@@ -8,9 +8,9 @@ class VagabondGallery {
     constructor() {
         // Lista de imagens do Vagabond
         this.images = [
-            "https://i.ibb.co/zTZnQmTk/1.jpg",
-            "https://i.ibb.co/BVbk3SjF/2.jpg",
-            "https://i.ibb.co/VWN5kVM8/3.jpg"
+            "/img/5d8473b9b3_1.jpg",
+            "/img/411feb60b7_2.jpg",
+            "/img/ac0459c1a6_3.jpg"
         ];
 
         // Configurações da gallery
@@ -74,6 +74,8 @@ class VagabondGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

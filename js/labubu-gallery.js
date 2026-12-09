@@ -8,31 +8,31 @@ class LabubuGallery {
     constructor() {
         // Lista de imagens do Labubu
         this.images = [
-            "https://i.ibb.co/3ydbnhdG/L-16.jpg",
-            "https://i.ibb.co/x8hScp0D/L-17.jpg",
-            "https://i.ibb.co/0yhx3LQQ/L-18.jpg",
-            "https://i.ibb.co/WpyF8RtD/L-19.jpg",
-            "https://i.ibb.co/8nR8VN7j/L-20.jpg",
-            "https://i.ibb.co/vCvJQxp3/L-21.jpg",
-            "https://i.ibb.co/zTVQyjPw/L-22.jpg",
-            "https://i.ibb.co/DHh7wyyT/L-23.jpg",
-            "https://i.ibb.co/rGkhSH8z/L-1.jpg",
-            "https://i.ibb.co/j9975DCM/L-2.jpg",
-            "https://i.ibb.co/Q3znhJHd/L-3.jpg",
-            "https://i.ibb.co/4gsMXnr2/L-4.jpg",
-            "https://i.ibb.co/4n2MxgtH/L-5.jpg",
-            "https://i.ibb.co/ymvc07q6/L-6.jpg",
-            "https://i.ibb.co/k21f8B4q/L-7.jpg",
-            "https://i.ibb.co/MDTdWY4w/L-8.jpg",
-            "https://i.ibb.co/PsgLPkPK/L-9.jpg",
-            "https://i.ibb.co/1YckVmhr/L-10.jpg",
-            "https://i.ibb.co/tp9cMywN/L-11.jpg",
-            "https://i.ibb.co/7Nr17qkQ/L-12.jpg",
-            "https://i.ibb.co/Hfp0BM52/L-24.jpg",
-            "https://i.ibb.co/ycwzcL64/L-25.jpg",
-            "https://i.ibb.co/STmKXbd/L-13.jpg",
-            "https://i.ibb.co/93zkpgFB/L-14.jpg",
-            "https://i.ibb.co/DPy15HbY/L-15.jpg"
+            "/img/4e0ef6a303_L-16.jpg",
+            "/img/012f40722f_L-17.jpg",
+            "/img/9f33ca7c77_L-18.jpg",
+            "/img/89fcaf3539_L-19.jpg",
+            "/img/5d91f89d77_L-20.jpg",
+            "/img/cca0c62ece_L-21.jpg",
+            "/img/2ea700a564_L-22.jpg",
+            "/img/f6252ac455_L-23.jpg",
+            "/img/04a9595462_L-1.jpg",
+            "/img/961f1df09e_L-2.jpg",
+            "/img/e9418c150f_L-3.jpg",
+            "/img/783facba56_L-4.jpg",
+            "/img/53fad198e4_L-5.jpg",
+            "/img/7fa88d0cfd_L-6.jpg",
+            "/img/5ba8fe108c_L-7.jpg",
+            "/img/38863bb7ca_L-8.jpg",
+            "/img/a1d19abcaf_L-9.jpg",
+            "/img/b9b389b50a_L-10.jpg",
+            "/img/37096b82ba_L-11.jpg",
+            "/img/242cb7702e_L-12.jpg",
+            "/img/59218ecd4f_L-24.jpg",
+            "/img/3b0b6db895_L-25.jpg",
+            "/img/5fb37ef932_L-13.jpg",
+            "/img/2b7662e44c_L-14.jpg",
+            "/img/1fa410cd76_L-15.jpg"
         ];
 
         // Configurações da gallery
@@ -96,6 +96,8 @@ class LabubuGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

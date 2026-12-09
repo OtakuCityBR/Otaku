@@ -8,13 +8,13 @@ class DrStoneGallery {
     constructor() {
         // Lista de imagens do Dr. Stone
         this.images = [
-            "https://i.ibb.co/mCPrRFXH/DS-1.jpg",
-            "https://i.ibb.co/NnSM3k4w/DS-2.jpg",
-            "https://i.ibb.co/V0RbjXgx/DS-3.jpg",
-            "https://i.ibb.co/SwRddJzM/DS-4.jpg",
-            "https://i.ibb.co/Jwr3jZ62/DS-5.jpg",
-            "https://i.ibb.co/Z6GQHVzQ/DS-6.jpg",
-            "https://i.ibb.co/dJJCjVrD/DS-7.jpg"
+            "/img/62ecdf2636_DS-1.jpg",
+            "/img/e07d98e7b3_DS-2.jpg",
+            "/img/c80d9c50c2_DS-3.jpg",
+            "/img/5e51dac0c8_DS-4.jpg",
+            "/img/a41f58f67b_DS-5.jpg",
+            "/img/2539329f31_DS-6.jpg",
+            "/img/a34818e840_DS-7.jpg"
         ];
 
         // Configurações da gallery
@@ -78,6 +78,8 @@ class DrStoneGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

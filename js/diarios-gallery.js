@@ -8,14 +8,14 @@ class DiariosGallery {
     constructor() {
         // Lista de imagens dos Diários de uma Apotecária
         this.images = [
-            "https://i.ibb.co/4cNLS9x/dua-1.jpg",
-            "https://i.ibb.co/b5fKkrjP/dua-2.jpg",
-            "https://i.ibb.co/zTxXrv4f/dua-3.jpg",
-            "https://i.ibb.co/274zB8XF/dua-4.jpg",
-            "https://i.ibb.co/bjfjzs78/DUA-5.jpg",
-            "https://i.ibb.co/G4KkH661/DUA-6.jpg",
-            "https://i.ibb.co/ycpVmzrD/DUA-6a.jpg",
-            "https://i.ibb.co/JjxPDkr5/DUA-7.jpg"
+            "/img/30dcc0a271_dua-1.jpg",
+            "/img/ae5c8eeaad_dua-2.jpg",
+            "/img/6e9e450e3f_dua-3.jpg",
+            "/img/64982dceb5_dua-4.jpg",
+            "/img/f2b78f3c23_DUA-5.jpg",
+            "/img/202f9bab86_DUA-6.jpg",
+            "/img/4357a95c2e_DUA-6a.jpg",
+            "/img/21f92de9cb_DUA-7.jpg"
         ];
 
         // Configurações da gallery
@@ -79,6 +79,8 @@ class DiariosGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

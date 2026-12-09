@@ -298,8 +298,8 @@ window.addEventListener('load', () => {
     
     // Preload de imagens críticas
     const criticalImages = [
-        'https://i.ibb.co/5fx7ydb/OC.png',
-        'https://i.ibb.co/y3wvPbx/OCT.png'
+        '/img/c7aef820f7_OC.png',
+        '/img/1185469e0a_OCT.png'
     ];
     
     criticalImages.forEach(src => {

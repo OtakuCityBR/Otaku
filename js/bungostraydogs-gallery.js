@@ -8,9 +8,9 @@ class BungoStrayDogsGallery {
     constructor() {
         // Lista de imagens do Bungo Stray Dogs
         this.images = [
-            "https://i.ibb.co/nNNMw3BR/bsd-1.jpg",
-            "https://i.ibb.co/kg9KtRmz/bsd-2.jpg",
-            "https://i.ibb.co/mChVYRkx/bsd-3.jpg"
+            "/img/7f9f07dc64_bsd-1.jpg",
+            "/img/d090facf62_bsd-2.jpg",
+            "/img/82496eae4f_bsd-3.jpg"
         ];
 
         // Configurações da gallery
@@ -74,6 +74,8 @@ class BungoStrayDogsGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

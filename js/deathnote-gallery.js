@@ -8,16 +8,16 @@ class DeathNoteGallery {
     constructor() {
         // Lista de imagens do Death Note
         this.images = [
-            "https://i.ibb.co/VYk2YbSz/DN-1.jpg",
-            "https://i.ibb.co/9C4ZC1h/DN-2.jpg",
-            "https://i.ibb.co/0jGYr9dP/DN-3.jpg",
-            "https://i.ibb.co/5WFvV99F/DN-4.jpg",
-            "https://i.ibb.co/21tvtK9y/DN-5.jpg",
-            "https://i.ibb.co/PHwZg6M/DN-6.jpg",
-            "https://i.ibb.co/ycCbPMNm/DN-7.jpg",
-            "https://i.ibb.co/DfV8BQ1m/DN-8.jpg",
-            "https://i.ibb.co/RTV4Mt25/DN-9.jpg",
-            "https://i.ibb.co/PGxLzsvK/DN-10.jpg"
+            "/img/cb155753ea_DN-1.jpg",
+            "/img/02581470c0_DN-2.jpg",
+            "/img/2895cd1c5a_DN-3.jpg",
+            "/img/bab00a6516_DN-4.jpg",
+            "/img/f95a48cd93_DN-5.jpg",
+            "/img/4ed2cec68b_DN-6.jpg",
+            "/img/cd9c023a72_DN-7.jpg",
+            "/img/75fd46abd8_DN-8.jpg",
+            "/img/569f587061_DN-9.jpg",
+            "/img/02fafa9b0a_DN-10.jpg"
         ];
 
         // Configurações da gallery
@@ -81,6 +81,8 @@ class DeathNoteGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

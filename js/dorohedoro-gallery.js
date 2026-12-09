@@ -8,11 +8,11 @@ class DorohedoroGallery {
     constructor() {
         // Lista de imagens do Dorohedoro
         this.images = [
-            "https://i.ibb.co/bRFf7Md1/DHD-1.jpg",
-            "https://i.ibb.co/v6PppffS/DHD-2.jpg",
-            "https://i.ibb.co/Kx5y5N1J/DHD-3.jpg",
-            "https://i.ibb.co/JW57s3Hg/DHD-4.jpg",
-            "https://i.ibb.co/F4jDgQ6F/DHD-5.jpg"
+            "/img/8f9703928a_DHD-1.jpg",
+            "/img/a18da0c566_DHD-2.jpg",
+            "/img/08a0fef090_DHD-3.jpg",
+            "/img/4af496bc16_DHD-4.jpg",
+            "/img/da658bf1d7_DHD-5.jpg"
         ];
 
         // Configurações da gallery
@@ -76,6 +76,8 @@ class DorohedoroGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

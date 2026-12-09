@@ -8,22 +8,22 @@ class NanatsuNoTaizaiGallery {
     constructor() {
         // Lista de imagens do Nanatsu no Taizai
         this.images = [
-            "https://i.ibb.co/CKFBhz59/1.jpg",
-            "https://i.ibb.co/Wvx4TGcn/2.jpg",
-            "https://i.ibb.co/sJWMH74h/3.jpg",
-            "https://i.ibb.co/SwYy726v/4.jpg",
-            "https://i.ibb.co/PZdwZjzg/5.jpg",
-            "https://i.ibb.co/h1D5ZcDG/6.jpg",
-            "https://i.ibb.co/Xf5HzPf7/7.jpg",
-            "https://i.ibb.co/mrhmFCCG/8.jpg",
-            "https://i.ibb.co/JjpyG5Lw/9.jpg",
-            "https://i.ibb.co/W4nVKsQV/10.jpg",
-            "https://i.ibb.co/v46cnzgq/11.jpg",
-            "https://i.ibb.co/9kTXvDHZ/12.jpg",
-            "https://i.ibb.co/Rpx55ZTR/13.jpg",
-            "https://i.ibb.co/3yKMyKBs/14.jpg",
-            "https://i.ibb.co/xtgsgF7s/15.jpg",
-            "https://i.ibb.co/8DvYJC9f/16.jpg"
+            "/img/c864529420_1.jpg",
+            "/img/a9a9042b0a_2.jpg",
+            "/img/5da2d0a87b_3.jpg",
+            "/img/21ad3ae595_4.jpg",
+            "/img/aa62a0079b_5.jpg",
+            "/img/0139b283e6_6.jpg",
+            "/img/1b9848382b_7.jpg",
+            "/img/4b674536fb_8.jpg",
+            "/img/db5cbc4d26_9.jpg",
+            "/img/03f73bd1eb_10.jpg",
+            "/img/02c2eed308_11.jpg",
+            "/img/0ceb4475ad_12.jpg",
+            "/img/1bb8ff8d05_13.jpg",
+            "/img/73af5bcc3b_14.jpg",
+            "/img/1333c62f58_15.jpg",
+            "/img/8624925611_16.jpg"
         ];
 
         // Configurações da gallery
@@ -87,6 +87,8 @@ class NanatsuNoTaizaiGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

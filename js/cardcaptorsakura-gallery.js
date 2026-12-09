@@ -8,13 +8,13 @@ class CardcaptorSakuraGallery {
     constructor() {
         // Lista de imagens do Cardcaptor Sakura
         this.images = [
-            "https://i.ibb.co/hNGPPRt/c-1.jpg",
-            "https://i.ibb.co/1Yj0bXBW/c-2.jpg",
-            "https://i.ibb.co/3ygyYmxb/c-4.jpg",
-            "https://i.ibb.co/SwrkXK9d/c-6.jpg",
-            "https://i.ibb.co/qYV3mmnc/c-7.jpg",
-            "https://i.ibb.co/Z6W71FK7/c-8.jpg",
-            "https://i.ibb.co/ks09JdmR/c-9.jpg"
+            "/img/d7ec956df2_c-1.jpg",
+            "/img/a5262ffe9e_c-2.jpg",
+            "/img/2ae525bba8_c-4.jpg",
+            "/img/daa334f25c_c-6.jpg",
+            "/img/935ccb9132_c-7.jpg",
+            "/img/a2f6858fe9_c-8.jpg",
+            "/img/10b1a565a3_c-9.jpg"
         ];
 
         // Configurações da gallery
@@ -78,6 +78,8 @@ class CardcaptorSakuraGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

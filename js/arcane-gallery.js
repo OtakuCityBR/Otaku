@@ -8,19 +8,19 @@ class ArcaneGallery {
     constructor() {
         // Lista de imagens do Arcane
         this.images = [
-            "https://i.ibb.co/LXn3WLdg/01.jpg",
-            "https://i.ibb.co/fYPngKM9/02.jpg",
-            "https://i.ibb.co/hFryZtpj/03.jpg",
-            "https://i.ibb.co/VpzL8CmW/04.jpg",
-            "https://i.ibb.co/JW9qY9QV/05.jpg",
-            "https://i.ibb.co/fVWNNckX/06.jpg",
-            "https://i.ibb.co/SwHfZp70/07.jpg",
-            "https://i.ibb.co/9HGnpYNr/08.jpg",
-            "https://i.ibb.co/57TK8kr/09.jpg",
-            "https://i.ibb.co/ZpmFNCDn/10.jpg",
-            "https://i.ibb.co/1GWkNfbJ/11.jpg",
-            "https://i.ibb.co/WNs7QGF5/V-1.jpg",
-            "https://i.ibb.co/1fg2Yr63/V-2.jpg"
+            "/img/00098a0c41_01.jpg",
+            "/img/1dba64c0c7_02.jpg",
+            "/img/0b2312a73d_03.jpg",
+            "/img/0a3e812f7b_04.jpg",
+            "/img/738ec027c7_05.jpg",
+            "/img/2ec051401a_06.jpg",
+            "/img/7539f9c428_07.jpg",
+            "/img/4ec729f9f9_08.jpg",
+            "/img/bdfbc86352_09.jpg",
+            "/img/86fd8498ba_10.jpg",
+            "/img/5ad10f83d9_11.jpg",
+            "/img/8a8c1c8ceb_V-1.jpg",
+            "/img/167e650537_V-2.jpg"
         ];
 
         // Configurações da gallery
@@ -84,6 +84,8 @@ class ArcaneGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

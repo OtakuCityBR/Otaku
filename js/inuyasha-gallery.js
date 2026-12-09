@@ -8,10 +8,10 @@ class InuyashaGallery {
     constructor() {
         // Lista de imagens do Inuyasha
         this.images = [
-            "https://i.ibb.co/fzXsQS3p/i-1.jpg",
-            "https://i.ibb.co/0Pdz3Pn/i-2.jpg",
-            "https://i.ibb.co/8gYSWwg5/i-3.jpg",
-            "https://i.ibb.co/7xNpLXv1/i-4.jpg"
+            "/img/47a941c41d_i-1.jpg",
+            "/img/a963cb7bd6_i-2.jpg",
+            "/img/e3e31b2ee5_i-3.jpg",
+            "/img/b463e67c0f_i-4.jpg"
         ];
 
         // Configurações da gallery
@@ -75,6 +75,8 @@ class InuyashaGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

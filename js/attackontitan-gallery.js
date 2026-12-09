@@ -8,28 +8,28 @@ class AttackOnTitanGallery {
     constructor() {
         // Lista de imagens do Attack on Titan
         this.images = [
-            "https://i.ibb.co/TDR901Cm/AT-1.jpg",
-            "https://i.ibb.co/1GbMcmN0/AT-2.jpg",
-            "https://i.ibb.co/7MrYd0f/AT-3.jpg",
-            "https://i.ibb.co/YrXMDJ0/AT-4.jpg",
-            "https://i.ibb.co/My5vjsR1/AT-5.jpg",
-            "https://i.ibb.co/1fgB1PHx/AT-6.jpg",
-            "https://i.ibb.co/6R1CgVhj/AT-7.jpg",
-            "https://i.ibb.co/rRdnpfz5/AT-8.jpg",
-            "https://i.ibb.co/mVG4XsgS/AT-9.jpg",
-            "https://i.ibb.co/svC5xfF6/AT-10.jpg",
-            "https://i.ibb.co/Z6MzXV9K/AT-11.jpg",
-            "https://i.ibb.co/Y4dTZj1j/AT-12.jpg",
-            "https://i.ibb.co/fzxgbGsY/AT-13.jpg",
-            "https://i.ibb.co/dwc8xCfm/AT-14.jpg",
-            "https://i.ibb.co/22KQpxn/AT-15.jpg",
-            "https://i.ibb.co/cSKLf66v/AT-16.jpg",
-            "https://i.ibb.co/j9N55HXy/AT-17.jpg",
-            "https://i.ibb.co/bMtRmX79/AT-18.jpg",
-            "https://i.ibb.co/SXbkz5XR/AT-19.jpg",
-            "https://i.ibb.co/sJsBvWTw/AT-20.jpg",
-            "https://i.ibb.co/GQYptmpq/AT-21.jpg",
-            "https://i.ibb.co/SzTw3gC/AT-23.jpg"
+            "/img/d082fcd33e_AT-1.jpg",
+            "/img/fe595566ca_AT-2.jpg",
+            "/img/46475a964d_AT-3.jpg",
+            "/img/054a1890f0_AT-4.jpg",
+            "/img/2849a679d7_AT-5.jpg",
+            "/img/f5346e2ea6_AT-6.jpg",
+            "/img/cbd19c5223_AT-7.jpg",
+            "/img/4eb7c67e11_AT-8.jpg",
+            "/img/303a5ca9e9_AT-9.jpg",
+            "/img/f7c13d9efd_AT-10.jpg",
+            "/img/e7aa4b7ed6_AT-11.jpg",
+            "/img/7f2132b06c_AT-12.jpg",
+            "/img/5192e7f89a_AT-13.jpg",
+            "/img/0d078dd43d_AT-14.jpg",
+            "/img/e69f12165a_AT-15.jpg",
+            "/img/ffa45f0af4_AT-16.jpg",
+            "/img/690eedeac8_AT-17.jpg",
+            "/img/2a1855b95a_AT-18.jpg",
+            "/img/6c0e3ebf01_AT-19.jpg",
+            "/img/c83c4e6d21_AT-20.jpg",
+            "/img/871221ef18_AT-21.jpg",
+            "/img/ba1b2e0668_AT-23.jpg"
         ];
 
         // Configurações da gallery
@@ -93,6 +93,8 @@ class AttackOnTitanGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

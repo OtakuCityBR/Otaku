@@ -8,22 +8,22 @@ class GenshinImpactGallery {
     constructor() {
         // Lista de imagens do Genshin Impact
         this.images = [
-            "https://i.ibb.co/fdpK3jZv/Sem-T-tulo-7-0014-GI-1.jpg",
-            "https://i.ibb.co/7tDPSxjB/Sem-T-tulo-7-0013-GI-2.jpg",
-            "https://i.ibb.co/pjbYLNGn/Sem-T-tulo-7-0012-GI-3.jpg",
-            "https://i.ibb.co/ynmnRzRW/Sem-T-tulo-7-0011-GI-4.jpg",
-            "https://i.ibb.co/BHr4rFXY/Sem-T-tulo-7-0010-GI-5.jpg",
-            "https://i.ibb.co/Rp9vKdQv/Sem-T-tulo-7-0009-GI-6.jpg",
-            "https://i.ibb.co/KpB2cKry/Sem-T-tulo-7-0008-GI-7.jpg",
-            "https://i.ibb.co/kV3Gy87p/Sem-T-tulo-7-0007-GI-8.jpg",
-            "https://i.ibb.co/bMPm8rk1/Sem-T-tulo-7-0006-GI-9.jpg",
-            "https://i.ibb.co/ynt5ycDg/Sem-T-tulo-7-0005-GI-10.jpg",
-            "https://i.ibb.co/PsjXMHPf/Sem-T-tulo-7-0004-GI-11.jpg",
-            "https://i.ibb.co/rRrWQ0t2/Sem-T-tulo-7-0003-GI-12.jpg",
-            "https://i.ibb.co/7x5tbptR/Sem-T-tulo-7-0002-GI-13.jpg",
-            "https://i.ibb.co/23yX1WZ3/Sem-T-tulo-7-0001-GI-14.jpg",
-            "https://i.ibb.co/fzKzvbYd/Sem-T-tulo-7-0000-GI-15.jpg",
-            "https://i.ibb.co/hJHsTX8G/Sem-T-tulo-7-0015-GI-16.jpg"
+            "/img/07e449eb65_Sem-T-tulo-7-0014-GI-1.jpg",
+            "/img/1fa60dfc45_Sem-T-tulo-7-0013-GI-2.jpg",
+            "/img/00438b55bf_Sem-T-tulo-7-0012-GI-3.jpg",
+            "/img/4c58e6ad7c_Sem-T-tulo-7-0011-GI-4.jpg",
+            "/img/78bb880a9d_Sem-T-tulo-7-0010-GI-5.jpg",
+            "/img/cb0c1493a4_Sem-T-tulo-7-0009-GI-6.jpg",
+            "/img/4dbbefd78f_Sem-T-tulo-7-0008-GI-7.jpg",
+            "/img/c28a9c145a_Sem-T-tulo-7-0007-GI-8.jpg",
+            "/img/28f5ef6e02_Sem-T-tulo-7-0006-GI-9.jpg",
+            "/img/35bf366dfe_Sem-T-tulo-7-0005-GI-10.jpg",
+            "/img/0367aa1074_Sem-T-tulo-7-0004-GI-11.jpg",
+            "/img/a4571c6942_Sem-T-tulo-7-0003-GI-12.jpg",
+            "/img/738bf7e52d_Sem-T-tulo-7-0002-GI-13.jpg",
+            "/img/b041b7171f_Sem-T-tulo-7-0001-GI-14.jpg",
+            "/img/65f259660d_Sem-T-tulo-7-0000-GI-15.jpg",
+            "/img/7831e265a0_Sem-T-tulo-7-0015-GI-16.jpg"
         ];
 
         // Configurações da gallery
@@ -87,6 +87,8 @@ class GenshinImpactGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

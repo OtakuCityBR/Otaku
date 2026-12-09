@@ -8,17 +8,17 @@ class ChainsawManGallery {
     constructor() {
         // Lista de imagens do Chainsaw Man
         this.images = [
-            "https://i.ibb.co/kgYYLPTj/01.jpg",
-            "https://i.ibb.co/R4pZ5svz/02.jpg",
-            "https://i.ibb.co/hFCjmK8w/03.jpg",
-            "https://i.ibb.co/ks0cdNZJ/04.jpg",
-            "https://i.ibb.co/ymhYr4bD/05.jpg",
-            "https://i.ibb.co/G3ctmF8W/06.jpg",
-            "https://i.ibb.co/ffNSzzF/07.jpg",
-            "https://i.ibb.co/5WHCgnNK/08.jpg",
-            "https://i.ibb.co/MxqjRRxQ/09.jpg",
-            "https://i.ibb.co/Q3F77Msz/10.jpg",
-            "https://i.ibb.co/x83BL0DV/11.jpg"
+            "/img/7bb9f713d3_01.jpg",
+            "/img/700a9c955b_02.jpg",
+            "/img/075ee2957f_03.jpg",
+            "/img/e34dd57b29_04.jpg",
+            "/img/73034198ac_05.jpg",
+            "/img/10bd2185d7_06.jpg",
+            "/img/a8c867f06b_07.jpg",
+            "/img/241841ed99_08.jpg",
+            "/img/cd3c3d174f_09.jpg",
+            "/img/f1a989c3b6_10.jpg",
+            "/img/0a52da7466_11.jpg"
         ];
 
         // Configurações da gallery
@@ -82,6 +82,8 @@ class ChainsawManGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

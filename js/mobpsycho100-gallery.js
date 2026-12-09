@@ -8,10 +8,10 @@ class MobPsycho100Gallery {
     constructor() {
         // Lista de imagens do Mob Psycho 100
         this.images = [
-            "https://i.ibb.co/TDcF5hnt/m1.jpg",
-            "https://i.ibb.co/CKY02zmJ/m2.jpg",
-            "https://i.ibb.co/h1hggZMp/m3.jpg",
-            "https://i.ibb.co/0RC2chQf/m4.jpg"
+            "/img/4bce31bdc3_m1.jpg",
+            "/img/8442d4ac00_m2.jpg",
+            "/img/41bec5e556_m3.jpg",
+            "/img/c0553aa804_m4.jpg"
         ];
 
         // Configurações da gallery
@@ -75,6 +75,8 @@ class MobPsycho100Gallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

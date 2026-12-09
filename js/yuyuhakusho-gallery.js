@@ -8,9 +8,9 @@ class YuYuHakushoGallery {
     constructor() {
         // Lista de imagens do Yu Yu Hakusho
         this.images = [
-            "https://i.ibb.co/S7s5ksjc/YuYu-1.jpg",
-            "https://i.ibb.co/67Cr6J9N/YuYu-2.jpg",
-            "https://i.ibb.co/spw9wFQ9/YuYu-3.jpg"
+            "/img/a2ade739c9_YuYu-1.jpg",
+            "/img/ec5561eabf_YuYu-2.jpg",
+            "/img/7ed61fc9b6_YuYu-3.jpg"
         ];
 
         // Configurações da gallery
@@ -74,6 +74,8 @@ class YuYuHakushoGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

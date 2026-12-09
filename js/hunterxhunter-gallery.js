@@ -8,22 +8,22 @@ class HunterXHunterGallery {
     constructor() {
         // Lista de imagens do Hunter x Hunter
         this.images = [
-            "https://i.ibb.co/fVHHjd9M/h1.jpg",
-            "https://i.ibb.co/gMHfhTbm/h2.jpg",
-            "https://i.ibb.co/9986LWqr/h3.jpg",
-            "https://i.ibb.co/60mDdR3F/h4.jpg",
-            "https://i.ibb.co/35KdQTPx/h5.jpg",
-            "https://i.ibb.co/mCkNSfRL/h6.jpg",
-            "https://i.ibb.co/7NpY9TbP/h7.jpg",
-            "https://i.ibb.co/LX8vPrZP/h8.jpg",
-            "https://i.ibb.co/PsXvN9GM/h9.jpg",
-            "https://i.ibb.co/rR19zcHT/h10.jpg",
-            "https://i.ibb.co/r12fnSm/h11.jpg",
-            "https://i.ibb.co/ZzRPyNdP/h12.jpg",
-            "https://i.ibb.co/8gWTQ4Ns/h13.jpg",
-            "https://i.ibb.co/9HbSc5Bc/h14.jpg",
-            "https://i.ibb.co/twvC4JnG/h15.jpg",
-            "https://i.ibb.co/pjRVnXbY/h16.jpg"
+            "/img/9bfd230070_h1.jpg",
+            "/img/ef9bcb3ade_h2.jpg",
+            "/img/9f965050d5_h3.jpg",
+            "/img/1edf9f54fa_h4.jpg",
+            "/img/d59a352282_h5.jpg",
+            "/img/737286392f_h6.jpg",
+            "/img/5bbc51c91e_h7.jpg",
+            "/img/9d2db4c088_h8.jpg",
+            "/img/9335c429df_h9.jpg",
+            "/img/5065adf45d_h10.jpg",
+            "/img/633328c61a_h11.jpg",
+            "/img/1dbf017476_h12.jpg",
+            "/img/c362e21847_h13.jpg",
+            "/img/a7c1714daf_h14.jpg",
+            "/img/d58417d3ad_h15.jpg",
+            "/img/0cc9eb7abb_h16.jpg"
         ];
 
         // Configurações da gallery
@@ -87,6 +87,8 @@ class HunterXHunterGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

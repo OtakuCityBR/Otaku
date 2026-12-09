@@ -8,10 +8,10 @@ class FairyTailGallery {
     constructor() {
         // Lista de imagens do Fairy Tail
         this.images = [
-            "https://i.ibb.co/nq4gt3Lp/F-1.jpg",
-            "https://i.ibb.co/zWZGSDBS/F-2.jpg",
-            "https://i.ibb.co/spbmXS2V/F-3.jpg",
-            "https://i.ibb.co/cSBzd3C1/F-4.jpg"
+            "/img/f88a160caa_F-1.jpg",
+            "/img/248d78a722_F-2.jpg",
+            "/img/a0c2d529b3_F-3.jpg",
+            "/img/2acba31198_F-4.jpg"
         ];
 
         // Configurações da gallery
@@ -75,6 +75,8 @@ class FairyTailGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

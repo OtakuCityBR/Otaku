@@ -8,18 +8,18 @@ class SoloLevelingGallery {
     constructor() {
         // Lista de imagens do Solo Leveling
         this.images = [
-            "https://i.ibb.co/YFxf6ZC8/1.jpg",
-            "https://i.ibb.co/tMcDwhdd/2.jpg",
-            "https://i.ibb.co/Z1S7GkQL/3.jpg",
-            "https://i.ibb.co/PsL7BnLb/4.jpg",
-            "https://i.ibb.co/M56fY7PW/5.jpg",
-            "https://i.ibb.co/kgXs07Bv/6.jpg",
-            "https://i.ibb.co/kgy7yBsj/7.jpg",
-            "https://i.ibb.co/R4NmpCrP/8.jpg",
-            "https://i.ibb.co/JFd06bVD/9.jpg",
-            "https://i.ibb.co/prZKJKQ0/10.jpg",
-            "https://i.ibb.co/ccj1HC85/11.jpg",
-            "https://i.ibb.co/xtCgZCSh/12.jpg"
+            "/img/c327c11582_1.jpg",
+            "/img/e24eef1e85_2.jpg",
+            "/img/fe862304a4_3.jpg",
+            "/img/1ceea87163_4.jpg",
+            "/img/731f7798ad_5.jpg",
+            "/img/576d10fc75_6.jpg",
+            "/img/ac83484bd4_7.jpg",
+            "/img/89943322ea_8.jpg",
+            "/img/3fe6c7502c_9.jpg",
+            "/img/0f7ed20b7b_10.jpg",
+            "/img/fe9180830a_11.jpg",
+            "/img/ad44449f05_12.jpg"
         ];
 
         // Configurações da gallery
@@ -83,6 +83,8 @@ class SoloLevelingGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

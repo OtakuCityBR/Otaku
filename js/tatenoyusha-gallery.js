@@ -8,11 +8,11 @@ class TateNoYushaGallery {
     constructor() {
         // Lista de imagens do Tate no Yuusha
         this.images = [
-            "https://i.ibb.co/whVXGX6S/T-1.jpg",
-            "https://i.ibb.co/1YYhnB63/T-2.jpg",
-            "https://i.ibb.co/KpySc9Ty/T-3.jpg",
-            "https://i.ibb.co/MxBRvqSx/T-4.jpg",
-            "https://i.ibb.co/jvWTcWT5/T-5.jpg"
+            "/img/8cd014b38b_T-1.jpg",
+            "/img/1bb809351d_T-2.jpg",
+            "/img/886f0181fb_T-3.jpg",
+            "/img/0bc9eeea01_T-4.jpg",
+            "/img/baa83e6d9e_T-5.jpg"
         ];
 
         // Configurações da gallery
@@ -76,6 +76,8 @@ class TateNoYushaGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

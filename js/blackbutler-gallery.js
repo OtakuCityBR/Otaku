@@ -8,12 +8,12 @@ class BlackButlerGallery {
     constructor() {
         // Lista de imagens do Black Butler
         this.images = [
-            "https://i.ibb.co/21mwy04q/b-1.jpg",
-            "https://i.ibb.co/fYzKjsgh/b-2.jpg",
-            "https://i.ibb.co/XfwrMFRy/b-3.jpg",
-            "https://i.ibb.co/Rk37HzYZ/b-4.jpg",
-            "https://i.ibb.co/N2qpCzHb/b-5.jpg",
-            "https://i.ibb.co/fzbmWYBf/b-6.jpg"
+            "/img/04ad0f30ca_b-1.jpg",
+            "/img/e5e0d7ad6f_b-2.jpg",
+            "/img/57c2aa8baf_b-3.jpg",
+            "/img/457b8bda03_b-4.jpg",
+            "/img/fa328c4e1b_b-5.jpg",
+            "/img/be804fb490_b-6.jpg"
         ];
 
         // Configurações da gallery
@@ -77,6 +77,8 @@ class BlackButlerGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

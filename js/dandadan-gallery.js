@@ -8,14 +8,14 @@ class DanDaDanGallery {
     constructor() {
         // Lista de imagens do DanDaDan
         this.images = [
-            "https://i.ibb.co/Xr1CTwkj/1.jpg",
-            "https://i.ibb.co/jPdys5xW/2.jpg",
-            "https://i.ibb.co/K4mxGk1/3.jpg",
-            "https://i.ibb.co/PzgSLqyZ/4.jpg",
-            "https://i.ibb.co/3mvHztk0/5.jpg",
-            "https://i.ibb.co/DFnQcJM/6.jpg",
-            "https://i.ibb.co/0jwZ7Cj9/7.jpg",
-            "https://i.ibb.co/23y09FjV/8.jpg"
+            "/img/566d43de82_1.jpg",
+            "/img/a28292df83_2.jpg",
+            "/img/0f85293816_3.jpg",
+            "/img/caee3eb5a5_4.jpg",
+            "/img/fec0b99eb5_5.jpg",
+            "/img/8d911f21b5_6.jpg",
+            "/img/f287174618_7.jpg",
+            "/img/0fc0600b42_8.jpg"
         ];
 
         // Configurações da gallery
@@ -79,6 +79,8 @@ class DanDaDanGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

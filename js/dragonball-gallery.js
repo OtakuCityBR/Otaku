@@ -9,45 +9,45 @@ class DragonBallGallery {
         // Lista de imagens do Dragon Ball
         this.images = [
            
-            "https://i.ibb.co/gXtgdJG/DB.jpg",            
-            "https://i.ibb.co/LXCryTbL/db-31.jpg",
-            "https://i.ibb.co/N6LJV6Kw/db-32.jpg",
-            "https://i.ibb.co/C3bL2z9z/db-33.jpg",
-            "https://i.ibb.co/270xKCB4/db-34.jpg",
-            "https://i.ibb.co/5gZ07ydf/db-36.jpg",
-	    "https://i.ibb.co/Kj6Ng5YR/db-39.jpg",
-            "https://i.ibb.co/8wX4WHm/db-40.jpg",
-	    "https://i.ibb.co/rRkZ1d2y/db-37.jpg",
-            "https://i.ibb.co/zT8j8tZc/db-38.jpg",			
-	    "https://i.ibb.co/3YRWDBSn/db-28.jpg",
-            "https://i.ibb.co/KcLyYJGj/db-29.jpg",                        
-	    "https://i.ibb.co/Xk4DVRrY/db-30.jpg",			
-	    "https://i.ibb.co/mCKv7Z8n/db-35.jpg",
-	    "https://i.ibb.co/C5Xjd6Lh/db-1.jpg",
-            "https://i.ibb.co/mCC0Y4M5/db-2.jpg",
-            "https://i.ibb.co/D6jk7kG/db-3.jpg",
-            "https://i.ibb.co/mF8sQ1FQ/db-4.jpg",
-            "https://i.ibb.co/nqx2VBp6/db-5.jpg",
-            "https://i.ibb.co/LdmsRgWG/db-6.jpg",
-            "https://i.ibb.co/pjs2Nv9C/db-9.jpg",
-            "https://i.ibb.co/svfvJCxY/db-10.jpg",
-            "https://i.ibb.co/C5cQGBnP/db-11.jpg",
-            "https://i.ibb.co/DfBWkKmm/db-12.jpg",
-            "https://i.ibb.co/7xWz8pp9/db-13.jpg",
-            "https://i.ibb.co/230NFgvT/db-14.jpg",
-            "https://i.ibb.co/jk7Qm6Mm/db-15.jpg",
-            "https://i.ibb.co/GvjZWxG3/db-16.jpg",
-            "https://i.ibb.co/ntGjd9H/db-17.jpg",
-            "https://i.ibb.co/ccydfpVZ/db-18.jpg",
-            "https://i.ibb.co/MythY9N9/db-19.jpg",
-            "https://i.ibb.co/v53C8cy/db-20.jpg",
-            "https://i.ibb.co/v6jn7410/db-21.jpg",
-            "https://i.ibb.co/S7mH1JyG/db-22.jpg",
-            "https://i.ibb.co/ZzhfKrMJ/db-23.jpg",
-            "https://i.ibb.co/Zt85snV/db-24.jpg",
-            "https://i.ibb.co/mwssR3r/db-25.jpg",
-            "https://i.ibb.co/zhqp5RJ8/db-26.jpg",
-            "https://i.ibb.co/YTFw3807/db-27.jpg"
+            "/img/1022eec95b_DB.jpg",            
+            "/img/f1e055214e_db-31.jpg",
+            "/img/f804e9e2bb_db-32.jpg",
+            "/img/ddd6beed50_db-33.jpg",
+            "/img/d288c741d9_db-34.jpg",
+            "/img/a6d8fe1b39_db-36.jpg",
+	    "/img/83223fe299_db-39.jpg",
+            "/img/135fcb45dc_db-40.jpg",
+	    "/img/7049ae15cf_db-37.jpg",
+            "/img/ed3ee1332a_db-38.jpg",			
+	    "/img/b6a139253e_db-28.jpg",
+            "/img/08b8da6e1b_db-29.jpg",                        
+	    "/img/e36577fbeb_db-30.jpg",			
+	    "/img/08f7e920b0_db-35.jpg",
+	    "/img/73876b9434_db-1.jpg",
+            "/img/06c93265dc_db-2.jpg",
+            "/img/6eecc1a999_db-3.jpg",
+            "/img/27baeb32a5_db-4.jpg",
+            "/img/d76713eec3_db-5.jpg",
+            "/img/960610e722_db-6.jpg",
+            "/img/b220f8231d_db-9.jpg",
+            "/img/f8c7e9f699_db-10.jpg",
+            "/img/c48f611652_db-11.jpg",
+            "/img/5428a4d365_db-12.jpg",
+            "/img/4afd32cd39_db-13.jpg",
+            "/img/4ebb7ff3d8_db-14.jpg",
+            "/img/75b9835505_db-15.jpg",
+            "/img/33fec9adad_db-16.jpg",
+            "/img/fb1af05b08_db-17.jpg",
+            "/img/cc257d6b9e_db-18.jpg",
+            "/img/2af6859e16_db-19.jpg",
+            "/img/8e65a1beba_db-20.jpg",
+            "/img/1bb2467366_db-21.jpg",
+            "/img/715c53cda2_db-22.jpg",
+            "/img/88402f110b_db-23.jpg",
+            "/img/c8a26cc3a6_db-24.jpg",
+            "/img/e3d99d5b06_db-25.jpg",
+            "/img/192fc10672_db-26.jpg",
+            "/img/27324914f3_db-27.jpg"
 
         ];
 
@@ -112,6 +112,8 @@ class DragonBallGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

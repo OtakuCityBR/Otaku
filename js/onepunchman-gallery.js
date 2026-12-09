@@ -8,13 +8,13 @@ class OnePunchManGallery {
     constructor() {
         // Lista de imagens do One Punch Man
         this.images = [
-            "https://i.ibb.co/7xx8n2Mn/One-Punch-7.jpg",
-            "https://i.ibb.co/d4nKM4sY/One-Punch-8.jpg",
-            "https://i.ibb.co/p6mjpkMN/1.jpg",
-            "https://i.ibb.co/673Wcm7Z/2.jpg",
-            "https://i.ibb.co/SwXRVtDM/3.jpg",
-            "https://i.ibb.co/JWtJzM3c/4.jpg",
-            "https://i.ibb.co/mjLPBQH/5.jpg"
+            "/img/cf99de13d6_One-Punch-7.jpg",
+            "/img/43da43643a_One-Punch-8.jpg",
+            "/img/6613d67fa5_1.jpg",
+            "/img/e4259a8993_2.jpg",
+            "/img/25107a45b2_3.jpg",
+            "/img/8bd85482af_4.jpg",
+            "/img/f8ca2381e9_5.jpg"
         ];
 
         // Configurações da gallery
@@ -78,6 +78,8 @@ class OnePunchManGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

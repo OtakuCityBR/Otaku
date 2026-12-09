@@ -8,15 +8,15 @@ class StitchGallery {
     constructor() {
         // Lista de imagens do Stitch
         this.images = [
-            "https://i.ibb.co/wNcqYhQ0/st-1.jpg",
-            "https://i.ibb.co/SXFzNrTp/st-2.jpg",
-            "https://i.ibb.co/zWM9YWfY/st-3.jpg",
-            "https://i.ibb.co/xq9GhvHh/st-4.jpg",
-            "https://i.ibb.co/FqJLYc6s/st-5.jpg",
-            "https://i.ibb.co/Ndfvvyrw/st-6.jpg",
-            "https://i.ibb.co/xK78w5Pw/st-7.jpg",
-            "https://i.ibb.co/d0JC4H8z/st-8.jpg",
-            "https://i.ibb.co/p6X2PJh9/st-9.jpg"
+            "/img/ce043cd38f_st-1.jpg",
+            "/img/b85759953e_st-2.jpg",
+            "/img/0660112d5a_st-3.jpg",
+            "/img/398a77b77e_st-4.jpg",
+            "/img/7a05ad7e74_st-5.jpg",
+            "/img/ae5f274750_st-6.jpg",
+            "/img/1ea344d175_st-7.jpg",
+            "/img/9607c521fc_st-8.jpg",
+            "/img/cabcd2b63a_st-9.jpg"
         ];
 
         // Configurações da gallery
@@ -80,6 +80,8 @@ class StitchGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

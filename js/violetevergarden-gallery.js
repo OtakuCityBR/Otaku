@@ -8,15 +8,15 @@ class VioletEvergardenGallery {
     constructor() {
         // Lista de imagens do Violet Evergarden
         this.images = [
-            "https://i.ibb.co/JjLxmZLK/v-1.jpg",
-            "https://i.ibb.co/rLQQFF7/v-2.jpg",
-            "https://i.ibb.co/ch35PQnF/v-3.jpg",
-            "https://i.ibb.co/JWYnfGm4/v-4.jpg",
-            "https://i.ibb.co/5hTDq2XV/v-5.jpg",
-            "https://i.ibb.co/jvxYTCRf/v-6.jpg",
-            "https://i.ibb.co/yF3DxB4y/v-8.jpg",
-            "https://i.ibb.co/rfsT1ZDh/v-9.jpg",
-            "https://i.ibb.co/mCtkKTvC/v-10.jpg"
+            "/img/85ff0df8c8_v-1.jpg",
+            "/img/0359288f54_v-2.jpg",
+            "/img/9070f208c3_v-3.jpg",
+            "/img/4a04993161_v-4.jpg",
+            "/img/c3f651de0a_v-5.jpg",
+            "/img/03554f1aa6_v-6.jpg",
+            "/img/f114da61cf_v-8.jpg",
+            "/img/fefa5ee5a1_v-9.jpg",
+            "/img/88fc38685c_v-10.jpg"
         ];
 
         // Configurações da gallery
@@ -80,6 +80,8 @@ class VioletEvergardenGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

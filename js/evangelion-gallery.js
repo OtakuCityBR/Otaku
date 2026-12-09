@@ -8,16 +8,16 @@ class EvangelionGallery {
     constructor() {
         // Lista de imagens do Evangelion
         this.images = [
-            "https://i.ibb.co/hzbTxqz/E-1.jpg",
-            "https://i.ibb.co/JWDqHfB2/E-2.jpg",
-            "https://i.ibb.co/Y45hGGFp/E-3.jpg",
-            "https://i.ibb.co/7tHt7QRy/E-4.jpg",
-            "https://i.ibb.co/fd02L3NR/E-5.jpg",
-            "https://i.ibb.co/8DM739mp/E-6.jpg",
-            "https://i.ibb.co/WN0S1qdT/E-7.jpg",
-            "https://i.ibb.co/chM9wYVr/E-8.jpg",
-            "https://i.ibb.co/93ScpqJg/E-9.jpg",
-            "https://i.ibb.co/N2yCN8ss/E-10.jpg"
+            "/img/1cf8b2abb3_E-1.jpg",
+            "/img/5bc6327d9a_E-2.jpg",
+            "/img/71918885ae_E-3.jpg",
+            "/img/584f230c31_E-4.jpg",
+            "/img/4bc24fcd59_E-5.jpg",
+            "/img/f6f89518eb_E-6.jpg",
+            "/img/1f4cdfdd37_E-7.jpg",
+            "/img/364ab05836_E-8.jpg",
+            "/img/de2457a60a_E-9.jpg",
+            "/img/2203d59213_E-10.jpg"
         ];
 
         // Configurações da gallery
@@ -81,6 +81,8 @@ class EvangelionGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

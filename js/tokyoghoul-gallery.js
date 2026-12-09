@@ -8,9 +8,9 @@ class TokyoGhoulGallery {
     constructor() {
         // Lista de imagens do Tokyo Ghoul
         this.images = [
-            "https://i.ibb.co/mFFCTgnZ/tg-1.jpg",
-            "https://i.ibb.co/xt23wwg4/tg-2.jpg",
-            "https://i.ibb.co/ksw6VgGx/tg-3.jpg"
+            "/img/5323995aef_tg-1.jpg",
+            "/img/596515a89b_tg-2.jpg",
+            "/img/327179558c_tg-3.jpg"
         ];
 
         // Configurações da gallery
@@ -74,6 +74,8 @@ class TokyoGhoulGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

@@ -8,10 +8,10 @@ class RecordOfRagnarokGallery {
     constructor() {
         // Lista de imagens do Record of Ragnarok
         this.images = [
-            "https://i.ibb.co/PGrv8Yy4/rr-1.jpg",
-            "https://i.ibb.co/RpwWGcDV/rr-2.jpg",
-            "https://i.ibb.co/HTFfcbzH/a-36.jpg",
-            "https://i.ibb.co/q3hKyzpy/rr-3.jpg"
+            "/img/60225358bd_rr-1.jpg",
+            "/img/4cf3fe1141_rr-2.jpg",
+            "/img/4159310bb6_a-36.jpg",
+            "/img/5e8c42cef8_rr-3.jpg"
         ];
 
         // Configurações da gallery
@@ -75,6 +75,8 @@ class RecordOfRagnarokGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

@@ -8,12 +8,12 @@ class CavaleirosGallery {
     constructor() {
         // Lista de imagens dos Cavaleiros do Zodíaco
         this.images = [
-            "https://i.ibb.co/zWWLsPBp/01.jpg",
-            "https://i.ibb.co/N6xfkLzy/02.jpg",
-            "https://i.ibb.co/VY4jpB4x/03.jpg",
-            "https://i.ibb.co/bMdWCBq7/04.jpg",
-            "https://i.ibb.co/pv1rTQNV/05.jpg",
-            "https://i.ibb.co/TDy7sp0K/06.jpg"
+            "/img/7e078eb197_01.jpg",
+            "/img/ce68108d4c_02.jpg",
+            "/img/eea8241253_03.jpg",
+            "/img/4922420a31_04.jpg",
+            "/img/713260ebf2_05.jpg",
+            "/img/9e98f4abcd_06.jpg"
         ];
 
         // Configurações da gallery
@@ -77,6 +77,8 @@ class CavaleirosGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

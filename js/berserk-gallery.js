@@ -8,17 +8,17 @@ class BerserkGallery {
     constructor() {
         // Lista de imagens do Berserk
         this.images = [
-            "https://i.ibb.co/sv30DCZS/01.jpg",
-            "https://i.ibb.co/s9Z2QN9N/02.jpg",
-            "https://i.ibb.co/6JDrWKHV/03.jpg",
-            "https://i.ibb.co/gLV3Vsk8/04.jpg",
-            "https://i.ibb.co/q3Qs020q/05.jpg",
-            "https://i.ibb.co/zWxQGcq6/06.jpg",
-            "https://i.ibb.co/0jkpygVC/07.jpg",
-            "https://i.ibb.co/JW8ZMfpb/08.jpg",
-            "https://i.ibb.co/2Yq4NcgG/09.jpg",
-            "https://i.ibb.co/LzgfPBRr/10.jpg",
-            "https://i.ibb.co/FdrLtNv/11.jpg"
+            "/img/942cb8d7f4_01.jpg",
+            "/img/36e0de6fe6_02.jpg",
+            "/img/ee5df20b49_03.jpg",
+            "/img/390ed852d4_04.jpg",
+            "/img/27736fecc3_05.jpg",
+            "/img/4c02e2144d_06.jpg",
+            "/img/51480c86c2_07.jpg",
+            "/img/d11635a567_08.jpg",
+            "/img/dc15ebe134_09.jpg",
+            "/img/e01187c799_10.jpg",
+            "/img/19188f7344_11.jpg"
         ];
 
         // Configurações da gallery
@@ -82,6 +82,8 @@ class BerserkGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

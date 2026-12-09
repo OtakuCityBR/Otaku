@@ -8,28 +8,28 @@ class HelloKittyGallery {
     constructor() {
         // Lista de imagens da Hello Kitty
         this.images = [
-            "https://i.ibb.co/h19KNf8x/HK-1.jpg",
-            "https://i.ibb.co/M5JfN3pC/HK-2.jpg",
-            "https://i.ibb.co/VpVvyjnS/HK-3.jpg",
-            "https://i.ibb.co/HfHBPGPh/HK-4.jpg",
-            "https://i.ibb.co/nsZ8FP1x/HK-5.jpg",
-            "https://i.ibb.co/NdS6hG3W/HK-6.jpg",
-            "https://i.ibb.co/MxPdXB0j/HK-7.jpg",
-            "https://i.ibb.co/C5wgGkwY/HK-8.jpg",
-            "https://i.ibb.co/CKvqXHHQ/HK-9.jpg",
-            "https://i.ibb.co/tpwjQPgP/HK-10.jpg",
-            "https://i.ibb.co/366kKSj/HK-11.jpg",
-            "https://i.ibb.co/RT3SfLvb/HK-12.jpg",
-            "https://i.ibb.co/XZvbTFdK/HK-13.jpg",
-            "https://i.ibb.co/BVnyHN5H/HK-14.jpg",
-            "https://i.ibb.co/5gv28t2W/HK-15.jpg",
-            "https://i.ibb.co/4nRkrnwk/HK-16.jpg",
-            "https://i.ibb.co/1Gjfqsfh/HK-17.jpg",
-            "https://i.ibb.co/jZ8cK0cR/HK-18.jpg",
-            "https://i.ibb.co/Z1gbZGL7/HK-19.jpg",
-            "https://i.ibb.co/4ZPDXz28/HK-20.jpg",
-            "https://i.ibb.co/XrpzybP4/HK-21.jpg",
-            "https://i.ibb.co/BVfNKxsW/HK-22.jpg"
+            "/img/68ef2769a1_HK-1.jpg",
+            "/img/a8b7c26d07_HK-2.jpg",
+            "/img/a00ff20486_HK-3.jpg",
+            "/img/e8c4b09b62_HK-4.jpg",
+            "/img/deadecd008_HK-5.jpg",
+            "/img/bebe9b11ff_HK-6.jpg",
+            "/img/c4c6cdc788_HK-7.jpg",
+            "/img/fcda53d777_HK-8.jpg",
+            "/img/35d1b603df_HK-9.jpg",
+            "/img/e519a88fad_HK-10.jpg",
+            "/img/31cd3929f6_HK-11.jpg",
+            "/img/e2a78ff172_HK-12.jpg",
+            "/img/7694a06f3a_HK-13.jpg",
+            "/img/69a336c37e_HK-14.jpg",
+            "/img/782278c187_HK-15.jpg",
+            "/img/2c3719fe59_HK-16.jpg",
+            "/img/d6f7937c8c_HK-17.jpg",
+            "/img/117a894e0d_HK-18.jpg",
+            "/img/f8bb92566c_HK-19.jpg",
+            "/img/cddac8c35f_HK-20.jpg",
+            "/img/cc45f1bcd6_HK-21.jpg",
+            "/img/198d48d5f9_HK-22.jpg"
         ];
 
         // Configurações da gallery
@@ -93,6 +93,8 @@ class HelloKittyGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

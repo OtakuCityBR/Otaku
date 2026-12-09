@@ -8,12 +8,12 @@ class GuerreirasDoKPopGallery {
     constructor() {
         // Lista de imagens das Guerreiras do K-Pop
         this.images = [
-            "https://i.ibb.co/qYLjDYqD/GK.jpg",
-            "https://i.ibb.co/B2KrKvnN/GK1.jpg",
-            "https://i.ibb.co/jF0S5mB/GK2.jpg",
-            "https://i.ibb.co/JWyp3J7J/GK3.jpg",
-            "https://i.ibb.co/TDgbfwNR/GK4.jpg",
-            "https://i.ibb.co/WvVWmyFv/GK5.jpg"
+            "/img/c683af8808_GK.jpg",
+            "/img/42abc17bac_GK1.jpg",
+            "/img/df97cc8854_GK2.jpg",
+            "/img/3bb8757be1_GK3.jpg",
+            "/img/84abf033ce_GK4.jpg",
+            "/img/388ed7873f_GK5.jpg"
         ];
 
         // Configurações da gallery
@@ -77,6 +77,8 @@ class GuerreirasDoKPopGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

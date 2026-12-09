@@ -8,13 +8,13 @@ class FrierenGallery {
     constructor() {
         // Lista de imagens do Frieren
         this.images = [
-            "https://i.ibb.co/4Rynms3L/f-1.jpg",
-            "https://i.ibb.co/Gvw2Zxkq/Frieren.jpg",
-            "https://i.ibb.co/VpwGJCNd/f-2.jpg",
-            "https://i.ibb.co/DDk3jTWZ/f-3.jpg",
-            "https://i.ibb.co/BMYCPNB/f-4.jpg",
-            "https://i.ibb.co/gZWVbQqN/f-5.jpg",
-            "https://i.ibb.co/LhDNVq4g/f-6.jpg"
+            "/img/80ce84a253_f-1.jpg",
+            "/img/62fced4edf_Frieren.jpg",
+            "/img/5a9a239aaf_f-2.jpg",
+            "/img/3851eacc97_f-3.jpg",
+            "/img/6b12133d41_f-4.jpg",
+            "/img/c1f52d27fb_f-5.jpg",
+            "/img/b9c50e8c67_f-6.jpg"
         ];
 
         // Configurações da gallery
@@ -78,6 +78,8 @@ class FrierenGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

@@ -8,37 +8,37 @@ class JujutsuKaisenGallery {
     constructor() {
         // Lista de imagens do Jujutsu Kaisen
         this.images = [
-            "https://i.ibb.co/mVJZ9FQ2/1.jpg",
-            "https://i.ibb.co/Jgwsg5d/2.jpg",
-            "https://i.ibb.co/5g1p0h72/3.jpg",
-            "https://i.ibb.co/QFg3CLcY/4.jpg",
-            "https://i.ibb.co/LXNNz3pN/5.jpg",
-            "https://i.ibb.co/wh7VrZcb/6.jpg",
-            "https://i.ibb.co/QvqcZc3G/7.jpg",
-            "https://i.ibb.co/tM2Dw9vx/8.jpg",
-            "https://i.ibb.co/7tbkYwf8/9.jpg",
-            "https://i.ibb.co/21N3YJd7/10.jpg",
-            "https://i.ibb.co/d0qF7npZ/11.jpg",
-            "https://i.ibb.co/SDqF55CL/12.jpg",
-            "https://i.ibb.co/WNyR1qLZ/13.jpg",
-            "https://i.ibb.co/XfG2KHmD/14.jpg",
-            "https://i.ibb.co/84dKk7y3/15.jpg",
-            "https://i.ibb.co/XfX8zdBt/16.jpg",
-            "https://i.ibb.co/6fv4Tgq/17.jpg",
-            "https://i.ibb.co/395FKPrD/18.jpg",
-            "https://i.ibb.co/Pv7QCQwX/19.jpg",
-            "https://i.ibb.co/ZpyLNkN9/20.jpg",
-            "https://i.ibb.co/mCrFbLjQ/21.jpg",
-            "https://i.ibb.co/nGvrLpT/22.jpg",
-            "https://i.ibb.co/Pnkr85V/23.jpg",
-            "https://i.ibb.co/ZRP4wPWC/24.jpg",
-            "https://i.ibb.co/21WKTmTr/25.jpg",
-            "https://i.ibb.co/HLkhgZkD/26.jpg",
-            "https://i.ibb.co/VYSFkMyv/27.jpg",
-            "https://i.ibb.co/7xgDsfZN/28.jpg",
-            "https://i.ibb.co/CK8F6NYk/29.jpg",
-            "https://i.ibb.co/cXYm4L9f/30.jpg",
-            "https://i.ibb.co/nq2FNvGj/31.jpg"
+            "/img/eaa9814565_1.jpg",
+            "/img/4b1e433817_2.jpg",
+            "/img/3123b76af8_3.jpg",
+            "/img/93cdd9c9e8_4.jpg",
+            "/img/e6ada7698c_5.jpg",
+            "/img/35f5dd71ce_6.jpg",
+            "/img/e9e009a290_7.jpg",
+            "/img/7ea3506c05_8.jpg",
+            "/img/a463e11e4a_9.jpg",
+            "/img/004f23bb86_10.jpg",
+            "/img/314224ca4c_11.jpg",
+            "/img/48ef15114e_12.jpg",
+            "/img/39ce76efa9_13.jpg",
+            "/img/f8abed3bd0_14.jpg",
+            "/img/e1cacd9ecd_15.jpg",
+            "/img/9c5450818d_16.jpg",
+            "/img/6f30d5bd85_17.jpg",
+            "/img/e9fe7d3f7f_18.jpg",
+            "/img/90a0217d3b_19.jpg",
+            "/img/6cdbcf544f_20.jpg",
+            "/img/76a1274e3a_21.jpg",
+            "/img/266989ef57_22.jpg",
+            "/img/98b495ffa0_23.jpg",
+            "/img/be0baf16b6_24.jpg",
+            "/img/c588e357d9_25.jpg",
+            "/img/d96907acc9_26.jpg",
+            "/img/7c434c46fc_27.jpg",
+            "/img/9a0bbaf650_28.jpg",
+            "/img/6be799fc80_29.jpg",
+            "/img/4a3e2650e1_30.jpg",
+            "/img/7c6acf63c9_31.jpg"
         ];
 
         // Configurações da gallery
@@ -102,6 +102,8 @@ class JujutsuKaisenGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

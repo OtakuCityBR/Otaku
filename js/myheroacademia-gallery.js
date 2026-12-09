@@ -8,20 +8,20 @@ class MyHeroAcademiaGallery {
     constructor() {
         // Lista de imagens do My Hero Academia
         this.images = [
-            "https://i.ibb.co/Lh89bw39/BNH-1.jpg",
-            "https://i.ibb.co/xSVHtFkD/BNH-2.jpg",
-            "https://i.ibb.co/Jjk3hCj5/BNH-3.jpg",
-            "https://i.ibb.co/HTnhsZFV/BNH-4.jpg",
-            "https://i.ibb.co/XfpZfTRN/BNH-5.jpg",
-            "https://i.ibb.co/tpSpyJrv/BNH-6.jpg",
-            "https://i.ibb.co/vxWrrgsN/BNH-7.jpg",
-            "https://i.ibb.co/TBH6SSzr/BNH-8.jpg",
-            "https://i.ibb.co/DHqmVfXG/BNH-9.jpg",
-            "https://i.ibb.co/dRr6XyF/BNH-10.jpg",
-            "https://i.ibb.co/8Dv76zZq/BNH-11.jpg",
-            "https://i.ibb.co/G4PsFHt0/BNH-12.jpg",
-            "https://i.ibb.co/96gVLNP/BNH-14.jpg",
-            "https://i.ibb.co/nswNCzwS/BNH-13.jpg"
+            "/img/e7880d7b63_BNH-1.jpg",
+            "/img/e1e79ac9d9_BNH-2.jpg",
+            "/img/225d8399f0_BNH-3.jpg",
+            "/img/4d54ed6ce9_BNH-4.jpg",
+            "/img/2bebf312d9_BNH-5.jpg",
+            "/img/e8903f4917_BNH-6.jpg",
+            "/img/bc66acffe8_BNH-7.jpg",
+            "/img/39837c447a_BNH-8.jpg",
+            "/img/113c777379_BNH-9.jpg",
+            "/img/ba3d64cd27_BNH-10.jpg",
+            "/img/87ee8bfa6c_BNH-11.jpg",
+            "/img/8c6203116f_BNH-12.jpg",
+            "/img/eed56bf504_BNH-14.jpg",
+            "/img/c8a48f79c7_BNH-13.jpg"
         ];
 
         // Configurações da gallery
@@ -85,6 +85,8 @@ class MyHeroAcademiaGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

@@ -8,18 +8,18 @@ class HaikyuuGallery {
     constructor() {
         // Lista de imagens do Haikyuu
         this.images = [
-            "https://i.ibb.co/S7R6YCLX/Ha-1.jpg",
-            "https://i.ibb.co/GfJ1bfwR/H.jpg",
-            "https://i.ibb.co/TMN40jK9/Ha-2.jpg",
-            "https://i.ibb.co/vxgNH2LH/Ha-3.jpg",
-            "https://i.ibb.co/DHFg9FSV/Ha-4.jpg",
-            "https://i.ibb.co/cKcjRMJM/Ha-5.jpg",
-            "https://i.ibb.co/HvWN1zL/Ha-6.jpg",
-            "https://i.ibb.co/Q3jQ55CK/Ha-7.jpg",
-            "https://i.ibb.co/DPysy6P2/Ha-8.jpg",
-            "https://i.ibb.co/hb9znwr/Ha-9.jpg",
-            "https://i.ibb.co/5bR4dfQ/Ha-10.jpg",
-            "https://i.ibb.co/VYZpSXyn/Ha-11.jpg"
+            "/img/546508ea7d_Ha-1.jpg",
+            "/img/2d0119d3a5_H.jpg",
+            "/img/ebea3c4edd_Ha-2.jpg",
+            "/img/b22f059441_Ha-3.jpg",
+            "/img/3ad448b783_Ha-4.jpg",
+            "/img/09aa86104a_Ha-5.jpg",
+            "/img/bcbce00c93_Ha-6.jpg",
+            "/img/a568933f6a_Ha-7.jpg",
+            "/img/27521aa359_Ha-8.jpg",
+            "/img/357d89cb47_Ha-9.jpg",
+            "/img/f64ec57094_Ha-10.jpg",
+            "/img/f5f154cf57_Ha-11.jpg"
         ];
 
         // Configurações da gallery
@@ -83,6 +83,8 @@ class HaikyuuGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

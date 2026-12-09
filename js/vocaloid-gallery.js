@@ -8,13 +8,13 @@ class VocaloidGallery {
     constructor() {
         // Lista de imagens do Vocaloid
         this.images = [
-            "https://i.ibb.co/chJDfCDC/vocaloid-5.jpg",
-            "https://i.ibb.co/NgYtQ6YB/vocaloid-6.jpg",
-            "https://i.ibb.co/8nFJtnr0/vocaloid-7.jpg",
-            "https://i.ibb.co/d0gnf6Zh/vcl-1.jpg",
-            "https://i.ibb.co/rGHQrbdK/V.jpg", 
-            "https://i.ibb.co/v4yrwcw0/vcl-2.jpg",
-            "https://i.ibb.co/NQcNTP2/vcl-3.jpg"
+            "/img/2b41a2f577_vocaloid-5.jpg",
+            "/img/4efe75e0c3_vocaloid-6.jpg",
+            "/img/vocaloid-7.jpg",
+            "/img/492edd6e2e_vcl-1.jpg",
+            "/img/37e17481a8_V.jpg", 
+            "/img/015badd746_vcl-2.jpg",
+            "/img/6eab9ce6ba_vcl-3.jpg"
         ];
 
         // Configurações da gallery
@@ -78,6 +78,8 @@ class VocaloidGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

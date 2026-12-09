@@ -8,12 +8,12 @@ class BlueLockGallery {
     constructor() {
         // Lista de imagens do Blue Lock
         this.images = [
-            "https://i.ibb.co/gh9CV2G/BL-5.jpg",
-            "https://i.ibb.co/ZzwfbTMX/BL-4.jpg",
-            "https://i.ibb.co/1tNdGdDd/BL-1.jpg",
-            "https://i.ibb.co/DfdJgmC0/BL-2.jpg",
-            "https://i.ibb.co/CKp4gRjC/BL-3.jpg",
-            "https://i.ibb.co/SXJJ9Fd2/ksu.jpg"
+            "/img/b313e7ece6_BL-5.jpg",
+            "/img/98891e118f_BL-4.jpg",
+            "/img/d5bc483ebe_BL-1.jpg",
+            "/img/35b1af5654_BL-2.jpg",
+            "/img/1c6ce2b1f6_BL-3.jpg",
+            "/img/947d964d23_ksu.jpg"
         ];
 
         // Configurações da gallery
@@ -77,6 +77,8 @@ class BlueLockGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

@@ -8,15 +8,15 @@ class TokyoRevengersGallery {
     constructor() {
         // Lista de imagens do Tokyo Revengers
         this.images = [
-            "https://i.ibb.co/x8S3r8ds/t-1.jpg",
-            "https://i.ibb.co/JWTsyZXr/t-2.jpg",
-            "https://i.ibb.co/PGDpTFVV/t-3.jpg",
-            "https://i.ibb.co/B20xqdcq/t-4.jpg",
-            "https://i.ibb.co/MDXwP2yK/t-5.jpg",
-            "https://i.ibb.co/rfzM1tWM/t-6.jpg",
-            "https://i.ibb.co/yv7YpMS/t-7.jpg",
-            "https://i.ibb.co/HfVn5PjP/t-8.jpg",
-            "https://i.ibb.co/v6mCMNcH/t-9.jpg"
+            "/img/00bc482d48_t-1.jpg",
+            "/img/94aa509ac1_t-2.jpg",
+            "/img/50ea483273_t-3.jpg",
+            "/img/1f56edaab8_t-4.jpg",
+            "/img/db7ce55b03_t-5.jpg",
+            "/img/b8732a8d9a_t-6.jpg",
+            "/img/fb86ae8035_t-7.jpg",
+            "/img/3e894a1602_t-8.jpg",
+            "/img/4695a24d1f_t-9.jpg"
         ];
 
         // Configurações da gallery
@@ -80,6 +80,8 @@ class TokyoRevengersGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

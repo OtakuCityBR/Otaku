@@ -8,41 +8,41 @@ class GhibliGallery {
     constructor() {
         // Lista de imagens do Studio Ghibli
         this.images = [
-            "https://i.ibb.co/qY6FGMrm/Gui-1.jpg",
-            "https://i.ibb.co/ccqR5j7n/Gui-16.jpg",
-            "https://i.ibb.co/1J7TxJqY/Gui-17.jpg",
-            "https://i.ibb.co/KpZczFRj/G.jpg",
-            "https://i.ibb.co/Qw0qrV6/G1.jpg",
-            "https://i.ibb.co/BHqXsM4T/G2.jpg",
-            "https://i.ibb.co/gMnrnr3S/Gui-18.jpg",
-            "https://i.ibb.co/PZZVDRqQ/Gui-19.jpg",
-            "https://i.ibb.co/wXYtk4V/Gui-20.jpg",
-            "https://i.ibb.co/N64B3Jhw/Gui-21.jpg",
-            "https://i.ibb.co/b5ynLt05/Gui-22.jpg",
-            "https://i.ibb.co/zWd9M6hH/Gui-23.jpg",
-            "https://i.ibb.co/PZ4MVXXz/Gui-24.jpg",
-            "https://i.ibb.co/Rpjd86L8/Gui-25.jpg",
-            "https://i.ibb.co/TBDKwkBS/Gui-26.jpg",
-            "https://i.ibb.co/ns0t3pzd/Gui-27.jpg",
-            "https://i.ibb.co/zW70Hc8C/Gui-28.jpg",
-            "https://i.ibb.co/RkcbMnCp/Gui-29.jpg",
-            "https://i.ibb.co/Q3F3nvwc/Gui-30.jpg",
-            "https://i.ibb.co/CsKr2JmB/Gui-31.jpg",
-            "https://i.ibb.co/hR6Ggh14/Gui-32.jpg",
-            "https://i.ibb.co/JjCDHhJ4/Gui-2.jpg",
-            "https://i.ibb.co/5gFmrX1G/Gui-3.jpg",
-            "https://i.ibb.co/Xr6WF5tc/Gui-4.jpg",
-            "https://i.ibb.co/99ttYsXT/Gui-5.jpg",
-            "https://i.ibb.co/dsxZfkfD/Gui-6.jpg",
-            "https://i.ibb.co/hRk3ZTRB/Gui-7.jpg",
-            "https://i.ibb.co/5hwpzwD5/Gui-8.jpg",
-            "https://i.ibb.co/q3VYs8T0/Gui-9.jpg",
-            "https://i.ibb.co/BHdqMJj9/Gui-10.jpg",
-            "https://i.ibb.co/4ZMQ6ntF/Gui-11.jpg",
-            "https://i.ibb.co/mrVtkqdM/Gui-12.jpg",
-            "https://i.ibb.co/PvTYM07B/Gui-13.jpg",
-            "https://i.ibb.co/NgSZTyJP/Gui-14.jpg",
-            "https://i.ibb.co/bgYVzjQ9/Gui-15.jpg"
+            "/img/5197b13728_Gui-1.jpg",
+            "/img/8ba1d4742c_Gui-16.jpg",
+            "/img/c2388f4903_Gui-17.jpg",
+            "/img/5041c3e2ca_G.jpg",
+            "/img/fe141fe2ae_G1.jpg",
+            "/img/3f24fed7fb_G2.jpg",
+            "/img/f7708e1afe_Gui-18.jpg",
+            "/img/b1f4770054_Gui-19.jpg",
+            "/img/b4cd388206_Gui-20.jpg",
+            "/img/990e5d53dd_Gui-21.jpg",
+            "/img/b024f88906_Gui-22.jpg",
+            "/img/0a2198c635_Gui-23.jpg",
+            "/img/0940f9580a_Gui-24.jpg",
+            "/img/ade41243fa_Gui-25.jpg",
+            "/img/d8b5602e63_Gui-26.jpg",
+            "/img/3abf6dd95d_Gui-27.jpg",
+            "/img/e42cfccafd_Gui-28.jpg",
+            "/img/23249a5e6a_Gui-29.jpg",
+            "/img/d4b428fa50_Gui-30.jpg",
+            "/img/470297093c_Gui-31.jpg",
+            "/img/67ed19403d_Gui-32.jpg",
+            "/img/23ebc9fc45_Gui-2.jpg",
+            "/img/7f647e6e7a_Gui-3.jpg",
+            "/img/a281008a0f_Gui-4.jpg",
+            "/img/ca83f39f49_Gui-5.jpg",
+            "/img/29b2fd30a3_Gui-6.jpg",
+            "/img/83670daa67_Gui-7.jpg",
+            "/img/f36a12cd52_Gui-8.jpg",
+            "/img/62b0fada61_Gui-9.jpg",
+            "/img/c8dbe816c6_Gui-10.jpg",
+            "/img/d5e46ef49d_Gui-11.jpg",
+            "/img/fc238bdc7e_Gui-12.jpg",
+            "/img/e6be2f7269_Gui-13.jpg",
+            "/img/f3a5108b70_Gui-14.jpg",
+            "/img/6c3acb70c3_Gui-15.jpg"
         ];
 
         // Configurações da gallery
@@ -106,6 +106,8 @@ class GhibliGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

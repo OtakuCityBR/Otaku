@@ -8,11 +8,11 @@ class OverlordGallery {
     constructor() {
         // Lista de imagens do Overlord
         this.images = [
-            "https://i.ibb.co/QjfHPxmz/o-1.jpg",
-            "https://i.ibb.co/m57hh30S/OL-3.jpg",
-            "https://i.ibb.co/XZ6sBqLp/OL-4.jpg",
-            "https://i.ibb.co/x8RnWMn1/OL-5.jpg",
-            "https://i.ibb.co/nV0JH7R/o-2.jpg"
+            "/img/b6e5bd34bc_o-1.jpg",
+            "/img/29cebd88d7_OL-3.jpg",
+            "/img/fd39e12890_OL-4.jpg",
+            "/img/c981e3faf0_OL-5.jpg",
+            "/img/6113978ff6_o-2.jpg"
         ];
 
         // Configurações da gallery
@@ -76,6 +76,8 @@ class OverlordGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

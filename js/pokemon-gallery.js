@@ -8,24 +8,24 @@ class PokemonGallery {
     constructor() {
         // Lista de imagens do Pokémon
         this.images = [
-            "https://i.ibb.co/x8wqNvz0/p-1.jpg",
-            "https://i.ibb.co/vCjBLpT4/p-2.jpg",
-            "https://i.ibb.co/sd7txCgZ/p-18.jpg",
-            "https://i.ibb.co/Xr2WB1DF/p-3.jpg",
-            "https://i.ibb.co/s9fxSVzw/p-4.jpg",
-            "https://i.ibb.co/Wv9YLXvK/p-5.jpg",
-            "https://i.ibb.co/6759J2q7/p-6.jpg",
-            "https://i.ibb.co/Pvn17L3r/p-7.jpg",
-            "https://i.ibb.co/5XBZ7bKD/p-8.jpg",
-            "https://i.ibb.co/gYFqQDF/p-9.jpg",
-            "https://i.ibb.co/fGMyrQq5/p-10.jpg",
-            "https://i.ibb.co/RGyqz8jB/p-11.jpg",
-            "https://i.ibb.co/dwpF1ZQh/p-12.jpg",
-            "https://i.ibb.co/JwLMSHFs/p-13.jpg",
-            "https://i.ibb.co/RphCWQmj/p-14.jpg",
-            "https://i.ibb.co/m5BcwPP5/p-15.jpg",
-            "https://i.ibb.co/fGL8RsSJ/p-16.jpg",
-            "https://i.ibb.co/rKPFjGrV/p-17.jpg"
+            "/img/184162900d_p-1.jpg",
+            "/img/ed40f3d040_p-2.jpg",
+            "/img/b8ed15cd51_p-18.jpg",
+            "/img/09bbf503d2_p-3.jpg",
+            "/img/228e7b6787_p-4.jpg",
+            "/img/e6749f2ef3_p-5.jpg",
+            "/img/1f39eba50a_p-6.jpg",
+            "/img/d60e3fd090_p-7.jpg",
+            "/img/4798961439_p-8.jpg",
+            "/img/16fcad0e37_p-9.jpg",
+            "/img/4d1fdedccf_p-10.jpg",
+            "/img/72bbc234c7_p-11.jpg",
+            "/img/f15c645217_p-12.jpg",
+            "/img/f9c0baf2d7_p-13.jpg",
+            "/img/2e247b633a_p-14.jpg",
+            "/img/e6555bc93e_p-15.jpg",
+            "/img/e0b9808706_p-16.jpg",
+            "/img/d742b4da07_p-17.jpg"
         ];
 
         // Configurações da gallery
@@ -89,6 +89,8 @@ class PokemonGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

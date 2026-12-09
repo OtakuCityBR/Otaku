@@ -8,9 +8,9 @@ class NanaGallery {
     constructor() {
         // Lista de imagens do Nana
         this.images = [
-            "https://i.ibb.co/twYQktK3/n-1.jpg",
-            "https://i.ibb.co/HTwHrdV4/n-2.jpg",
-            "https://i.ibb.co/4RmWqQTY/n-3.jpg"
+            "/img/8b5bc89ae4_n-1.jpg",
+            "/img/9c475c63da_n-2.jpg",
+            "/img/5a0e58cf11_n-3.jpg"
         ];
 
         // Configurações da gallery
@@ -74,6 +74,8 @@ class NanaGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

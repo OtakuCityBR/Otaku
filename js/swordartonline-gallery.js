@@ -8,10 +8,10 @@ class SwordArtOnlineGallery {
     constructor() {
         // Lista de imagens do Sword Art Online
         this.images = [
-            "https://i.ibb.co/9kMPPgRQ/sao-1.jpg",
-            "https://i.ibb.co/0yTxZRNH/sao-2.jpg",
-            "https://i.ibb.co/ch47bYSX/sao-3.jpg",
-            "https://i.ibb.co/jP4Hj52M/sao-4.jpg"
+            "/img/ede360c80a_sao-1.jpg",
+            "/img/1643369923_sao-2.jpg",
+            "/img/a34c687a74_sao-3.jpg",
+            "/img/ef2d1977f7_sao-4.jpg"
         ];
 
         // Configurações da gallery
@@ -75,6 +75,8 @@ class SwordArtOnlineGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {

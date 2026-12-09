@@ -8,20 +8,20 @@ class SpyFamilyGallery {
     constructor() {
         // Lista de imagens do Spy x Family
         this.images = [
-            "https://i.ibb.co/9H6GKYrN/s1.jpg",
-            "https://i.ibb.co/xqfwcrQ4/s2.jpg",
-            "https://i.ibb.co/rfKM1z6w/s3.jpg",
-            "https://i.ibb.co/7JZCddMM/s4.jpg",
-            "https://i.ibb.co/N6LDYQMM/s5.jpg",
-            "https://i.ibb.co/hxx7CX5d/s6.jpg",
-            "https://i.ibb.co/6R6hnzZ5/s7.jpg",
-            "https://i.ibb.co/2HZvt3K/s8.jpg",
-            "https://i.ibb.co/DggnGpsN/s9.jpg",
-            "https://i.ibb.co/V74bVhF/s10.jpg",
-            "https://i.ibb.co/hFkrHB4Q/s11.jpg",
-            "https://i.ibb.co/DDc6D9zf/s12.jpg",
-            "https://i.ibb.co/WNdKjkKB/s13.jpg",
-            "https://i.ibb.co/tMtH40d4/s14.jpg"
+            "/img/b44e006598_s1.jpg",
+            "/img/ca73a8d4e8_s2.jpg",
+            "/img/98392c9f21_s3.jpg",
+            "/img/ba38e833e1_s4.jpg",
+            "/img/2531e45109_s5.jpg",
+            "/img/9c844ca4f0_s6.jpg",
+            "/img/4aec46d3c1_s7.jpg",
+            "/img/e476aa3533_s8.jpg",
+            "/img/90be8303a1_s9.jpg",
+            "/img/85bfdfffee_s10.jpg",
+            "/img/bae28842fc_s11.jpg",
+            "/img/b17aa048ee_s12.jpg",
+            "/img/c091ababdd_s13.jpg",
+            "/img/5e87f83f79_s14.jpg"
         ];
 
         // Configurações da gallery
@@ -85,6 +85,8 @@ class SpyFamilyGallery {
      * PRÉ-CARREGAMENTO EM BACKGROUND
      */
     startBackgroundPreload() {
+        // Desktop/tablet: rely on native lazy-loading instead of downloading every gallery image at once.
+        if (window.matchMedia("(min-width: 769px)").matches) return;
         setTimeout(() => {
             this.images.forEach((src, index) => {
                 if (!this.preloadedImages.has(src)) {
