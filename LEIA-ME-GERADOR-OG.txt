@@ -1,0 +1,23 @@
+OTAKUCITY - GERADOR AUTOMATICO DE PRE-VIAS WHATSAPP (OG IMAGE)
+
+INSTALACAO (uma unica vez)
+1. Copie os arquivos deste pacote para a raiz do seu repositorio local Otaku:
+   - gerar_previews_og.ps1
+   - GERAR_PREVIAS_OG.bat
+   - LEIA-ME-GERADOR-OG.txt
+2. Nao apague nem substitua as pastas js, img, share ou .git.
+
+CADASTRAR UMA PLACA NOVA
+1. Coloque a imagem em Otaku\img\ (ex.: placa-nova.jpg).
+2. Adicione o caminho /img/placa-nova.jpg na lista images do arquivo da galeria correta em Otaku\js\.
+3. Salve o arquivo da galeria.
+4. Na raiz Otaku, dê dois cliques em GERAR_PREVIAS_OG.bat.
+5. O gerador procura as imagens usadas nos arquivos *-gallery.js e cria/atualiza automaticamente os HTMLs OG em Otaku\share\.
+6. Abra o GitHub Desktop, confira imagem + JS + página share nova/atualizada, faça Commit e Push origin.
+7. Depois que o GitHub Pages publicar, teste o botão da placa no WhatsApp.
+
+OBSERVACOES
+- O gerador usa o PowerShell que já acompanha o Windows; não exige instalar Python ou Node.
+- Ele atualiza as pré-vias que correspondem às imagens atualmente referenciadas nas galerias.
+- Páginas share antigas são preservadas, para não quebrar links já enviados.
+- O gerador não adiciona a imagem à galeria: você ainda precisa colocar o arquivo em img e incluí-lo na lista do JS.
